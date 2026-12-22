@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Aeris is a sculptural air purifier that quietly senses, captures, and restores the air in your home. Reserve yours.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F6F4F0">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1A1C19">
+  <meta name="color-scheme" content="light">
+  <title>Aeris — Air, quietly perfected</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      corePlugins: { preflight: false },
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#C89B3C',
+            'light-primary': '#033621','light-on-primary': '#FFFFFF','light-primary-container': '#1F4D36','light-on-primary-container': '#8DBD9F',
+            'light-secondary': '#7B5900','light-on-secondary': '#FFFFFF','light-secondary-container': '#FCCA66','light-on-secondary-container': '#755400',
+            'light-error': '#BA1A1A','light-on-error': '#FFFFFF',
+            'light-background': '#FAF9F4','light-on-background': '#1B1C19','light-surface': '#FAF9F4','light-surface-dim': '#DBDAD5','light-surface-bright': '#FAF9F4',
+            'light-surface-container-lowest': '#FFFFFF','light-surface-container-low': '#F5F4EF','light-surface-container': '#EFEEE9','light-surface-container-high': '#E9E8E3','light-surface-container-highest': '#E3E3DE',
+            'light-on-surface': '#1B1C19','light-surface-variant': '#DDE5DD','light-on-surface-variant': '#414943','light-outline': '#717972','light-outline-variant': '#C0C9C1',
+            'light-inverse-surface': '#30312E','light-inverse-on-surface': '#F2F1EC','light-inverse-primary': '#A0D2B3'
+          },
+          spacing: { 'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'16px','gutter-lg':'24px','gutter-xl':'32px','section':'48px','page-margin':'48px' },
+          fontFamily: { 'aeris-serif': ['"Instrument Serif"', 'Georgia', 'serif'], 'aeris-sans': ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'] },
+          fontSize: {
+            'display-lg':['72px',{lineHeight:'76px',letterSpacing:'-1.5px',fontWeight:'500'}],
+            'display-lg-mobile':['32px',{lineHeight:'38px',letterSpacing:'-0.5px',fontWeight:'500'}],
+            'headline-lg':['40px',{lineHeight:'46px',letterSpacing:'-0.5px',fontWeight:'500'}],
+            'headline-lg-mobile':['28px',{lineHeight:'34px',letterSpacing:'-0.25px',fontWeight:'500'}],
+            'title-md':['18px',{lineHeight:'26px',letterSpacing:'0px',fontWeight:'500'}],
+            'body-lg':['16px',{lineHeight:'24px',letterSpacing:'0px',fontWeight:'400'}],
+            'body-md':['14px',{lineHeight:'20px',letterSpacing:'0px',fontWeight:'400'}],
+            'label-lg':['14px',{lineHeight:'20px',letterSpacing:'0.1px',fontWeight:'500'}],
+            'label-sm':['12px',{lineHeight:'16px',letterSpacing:'0.6px',fontWeight:'400'}]
+          },
+          transitionDuration: { 'state-change':'150ms','surface-enter':'350ms','scroll-cue':'2400ms' },
+          transitionTimingFunction: { 'state-change':'ease-out','surface-enter':'cubic-bezier(0.2, 0, 0, 1)','scroll-cue':'ease-in-out' }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1 !important; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+    .font-aeris-serif { font-family: 'Instrument Serif', Georgia, serif; }
+    .font-aeris-sans { font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+    @keyframes floatSlow { 0%,100%{ transform: translateY(0px);} 50%{ transform: translateY(4px);} }
+    .scroll-cue-arrow { animation: floatSlow 2.4s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .scroll-cue-arrow { animation: none; } }
+    .aeris-range { -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:9999px; background:#C0C9C1; outline:none; cursor:pointer; }
+    .aeris-range::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:14px; height:14px; border-radius:9999px; background:#033621; border:2px solid #FFFFFF; box-shadow:0 1px 3px rgba(27,28,25,0.25); transition:transform 150ms ease; }
+    .aeris-range::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    .aeris-range::-moz-range-thumb { width:14px; height:14px; border-radius:9999px; background:#033621; border:2px solid #FFFFFF; box-shadow:0 1px 3px rgba(27,28,25,0.25); cursor:pointer; }
+    #hero { min-height: 100vh; }
+    #hero a { color: inherit; text-decoration: none; }
+    #hero img, #hero svg { display: block; }
+    /* keep hero controls crisp without killing Tailwind utility styles */
+    #hero button { font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
+    #hero .border { border-style: solid; }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top">
+  <!-- Ambient grain/air layer -->
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div id="hero" class="relative min-h-screen w-full overflow-hidden flex flex-col bg-light-surface" data-aeris-hero>
+    <!-- 1. Blue Sky Gradient Backdrop -->
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true" style="background: linear-gradient(180deg, #4B83B8 0%, #75A7D3 26%, #AED0E8 48%, #DCEAF2 64%, #1A3A24 88%, #0C1E12 100%);"></div>
+
+    <!-- 2. Real-time WebGL2 3D Parallax Clouds Canvas -->
+    <canvas id="clouds-canvas" class="pointer-events-none absolute inset-0 z-[5] w-full h-full block" aria-hidden="true"></canvas>
+
+    <!-- 3. Soft Atmospheric Mist Veil behind Left Editorial Copy for Crisp Contrast -->
+    <div class="pointer-events-none absolute inset-0 z-[8]" aria-hidden="true" style="background: radial-gradient(ellipse 58% 68% at 22% 34%, rgba(246, 244, 240, 0.88) 0%, rgba(246, 244, 240, 0.58) 52%, rgba(246, 244, 240, 0.0) 86%);"></div>
+
+    <!-- 4. Hyperrealistic Interactive WebGL2 Grassland Canvas -->
+    <canvas id="grassland-canvas" class="absolute inset-0 z-10 w-full h-full block cursor-crosshair" aria-label="Interactive sunlit meadow grassland with the Aeris One purifier seated in the grass. Move your cursor to part the grass."></canvas>
+
+    <!-- 5. Floating Pollen & Sunlit Air Motes Canvas2D Overlay -->
+    <canvas id="pollen-canvas" class="pointer-events-none absolute inset-0 z-20 w-full h-full block" aria-hidden="true"></canvas>
+
+    <header class="relative z-30 w-full max-w-[1360px] mx-auto px-gutter-lg md:px-page-margin pt-gutter-lg md:pt-gutter-xl">
+      <nav aria-label="Primary" class="flex items-center justify-between gap-gutter-md">
+        <a href="#top" aria-label="Aeris home" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-full">
+          <span class="text-light-on-surface transition-transform duration-state-change group-hover:-rotate-12" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="1.2"></circle>
+              <circle cx="14" cy="14" r="4.5" stroke="currentColor" stroke-width="1.2"></circle>
+              <path d="M14 3.5V7.5M14 20.5V24.5M3.5 14H7.5M20.5 14H24.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="title-md" class="font-aeris-sans text-title-md text-light-on-surface tracking-tight">Aeris</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl rounded-full bg-light-surface-container-lowest/85 border border-light-outline-variant px-gutter-lg py-gutter-sm backdrop-blur-md">
+          <a href="#object" data-design-text-token="label-lg" class="font-aeris-sans text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">The object</a>
+          <a href="#metrics" data-design-text-token="label-lg" class="font-aeris-sans text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Performance</a>
+          <a href="#details" data-design-text-token="label-lg" class="font-aeris-sans text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Details</a>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById('reserve').scrollIntoView({ behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') })" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+          <span data-design-text-token="label-lg" class="font-aeris-sans text-label-lg">Reserve</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="relative z-30 w-full max-w-[1360px] mx-auto px-gutter-lg md:px-page-margin pt-gutter-xl md:pt-section pointer-events-none">
+      <div class="max-w-xl flex flex-col gap-gutter-md">
+        <div class="pointer-events-auto self-start">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant px-gutter-md py-gutter-xs backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">The AERIS ONE</span>
+          </span>
+        </div>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-aeris-serif text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+          Air, quietly <span class="italic text-light-primary-container">perfected.</span>
+        </h1>
+
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-aeris-sans text-body-lg text-light-on-surface max-w-md text-pretty">A sculptural purifier that senses what you can't see, removes what you don't want, and leaves only calm behind.</p>
+
+        <div class="pointer-events-auto flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="document.getElementById('reserve').scrollIntoView({ behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') })" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95">
+            <span data-design-text-token="label-lg" class="font-aeris-sans text-label-lg">Reserve yours</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <a href="#object" data-design-text-token="label-lg" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest/85 border border-light-outline-variant text-light-on-surface text-label-lg px-gutter-lg py-gutter-sm backdrop-blur-md hover:bg-light-surface-container-lowest transition-colors duration-state-change">Discover the object</a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+          <span class="inline-flex items-center gap-1.5" aria-hidden="true">
+            <span class="w-2 h-2 rounded-full bg-light-primary-container"></span>
+            <span class="w-2 h-2 rounded-full bg-light-primary"></span>
+          </span>
+          <p data-design-text-token="body-md" class="font-aeris-sans text-body-md text-light-on-surface">
+            Trusted in <span class="font-medium tabular-nums">2,400+</span> calm homes
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Grass & Cloud Settings Panel -->
+    <aside id="env-panel" aria-label="Grass and cloud settings" class="hidden md:block absolute top-24 right-gutter-lg md:right-page-margin z-30 w-[268px] pointer-events-auto rounded-2xl bg-light-surface-container-lowest/90 border border-light-outline-variant backdrop-blur-md shadow-sm">
+      <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-light-outline-variant/60">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg" class="font-aeris-sans text-label-lg text-light-on-surface">Grass &amp; Clouds</span>
+        </div>
+        <button id="env-toggle" type="button" aria-expanded="true" aria-controls="env-panel-body" aria-label="Toggle grass and cloud settings" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors">
+          <span id="env-toggle-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">expand_less</span>
+        </button>
+      </div>
+
+      <div id="env-panel-body" class="p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Meadow Grass</span>
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-aeris-sans text-body-md text-light-on-surface">Wind speed</span>
+              <span id="val-wind" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1.4x</span>
+            </div>
+            <input id="ctrl-wind" type="range" min="0" max="2.5" step="0.1" value="1.4" class="aeris-range">
+          </label>
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-aeris-sans text-body-md text-light-on-surface">Blade height</span>
+              <span id="val-height" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1.1x</span>
+            </div>
+            <input id="ctrl-height" type="range" min="0.6" max="1.4" step="0.05" value="1.1" class="aeris-range">
+          </label>
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-aeris-sans text-body-md text-light-on-surface">Cursor bend</span>
+              <span id="val-cursor" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1.2x</span>
+            </div>
+            <input id="ctrl-cursor" type="range" min="0" max="2.0" step="0.1" value="1.2" class="aeris-range">
+          </label>
+        </div>
+        <div class="h-px bg-light-outline-variant/60" aria-hidden="true"></div>
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">3D Parallax Clouds</span>
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-aeris-sans text-body-md text-light-on-surface">Cloud cover</span>
+              <span id="val-clouds" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">80%</span>
+            </div>
+            <input id="ctrl-clouds" type="range" min="0" max="1.0" step="0.05" value="0.8" class="aeris-range">
+          </label>
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-aeris-sans text-body-md text-light-on-surface">Cloud drift</span>
+              <span id="val-drift" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">0.8x</span>
+            </div>
+            <input id="ctrl-drift" type="range" min="0" max="3.0" step="0.1" value="0.8" class="aeris-range">
+          </label>
+          <label class="flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-aeris-sans text-body-md text-light-on-surface">3D parallax</span>
+              <span id="val-parallax" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">1.4x</span>
+            </div>
+            <input id="ctrl-parallax" type="range" min="0" max="2.0" step="0.1" value="1.4" class="aeris-range">
+          </label>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/60">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Aeris One &middot; Seated</span>
+          <button id="env-reset" type="button" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded">Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="relative z-30 mt-auto w-full max-w-[1360px] mx-auto px-gutter-lg md:px-page-margin pb-gutter-lg md:pb-gutter-xl pointer-events-none">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="pointer-events-auto">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="document.getElementById('statement').scrollIntoView({ behavior: (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth') })" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface px-gutter-lg py-gutter-sm backdrop-blur-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-lowest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md scroll-cue-arrow" aria-hidden="true">south</span>
+            <span data-design-text-token="label-lg" class="font-aeris-sans text-label-lg">Scroll</span>
+          </button>
+        </div>
+
+        <div class="pointer-events-auto flex flex-wrap items-center gap-gutter-sm">
+          <button id="open-closeup-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs backdrop-blur-md transition-colors duration-state-change hover:bg-light-surface-container-lowest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">zoom_in</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface">Close-up</span>
+          </button>
+
+          <div class="inline-flex items-center gap-gutter-md rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant px-gutter-md py-gutter-xs backdrop-blur-md">
+            <span data-design-text-token="label-sm" id="breeze-telemetry" class="font-label text-label-sm text-light-on-surface tabular-nums">AIRFLOW ? 1.2 M/S ? 18 dB</span>
+            <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">UP TO 60 m?</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <main id="main-content">
+    <!-- 2. STATEMENT / PROBLEM -->
+    <section class="statement" id="statement" aria-label="The problem">
+      <div class="section-inner">
+        <div class="statement-grid">
+          <p class="section-index" data-reveal>
+            <span class="index-num">01</span>
+            <span class="index-label">The unseen</span>
+          </p>
+          <div class="statement-content">
+            <h2 class="statement-heading" data-reveal>
+              The air inside your home can be more polluted than the air outside.
+            </h2>
+            <p class="statement-body" data-reveal>
+              Dust, pollen, smoke, and everyday life linger in the spaces where you rest. 
+              Aeris makes the invisible visible&mdash;then quietly clears it away.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SCROLL STORY (pinned narrative) -->
+    <section class="story" id="object" aria-label="How Aeris works">
+      <div class="story-pin" data-story-pin>
+        <div class="story-layout">
+          <div class="story-visual">
+            <div class="story-visual-frame">
+              <canvas class="aeris-canvas" id="aeris-canvas" aria-label="Interactive 3D model of the Aeris One purifier" role="img"></canvas>
+              <div class="canvas-vignette" aria-hidden="true"></div>
+              <!-- Air quality visualization overlay -->
+              <div class="air-system" aria-hidden="true">
+                <div class="air-ring air-ring--a"></div>
+                <div class="air-ring air-ring--b"></div>
+                <div class="air-ring air-ring--c"></div>
+              </div>
+              <div class="model-caption">
+                <span class="model-caption-dot"></span>
+                <span class="model-caption-text" data-story-caption>Watching the room</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-copy">
+            <div class="story-step is-active" data-story-step="0">
+              <p class="step-kicker">
+                <span class="step-num">01 / 03</span>
+                <span class="step-rule" aria-hidden="true"></span>
+                <span class="step-tag">Sense</span>
+              </p>
+              <h2 class="step-title">It notices<br><em>before you do.</em></h2>
+              <p class="step-body">
+                A ring of laser sensors reads the air in real time, detecting particles as small as 0.1 microns. 
+                When the room changes, Aeris responds&mdash;without a sound, without a tap.
+              </p>
+              <div class="step-metric">
+                <div class="metric-bar">
+                  <div class="metric-bar-fill" data-metric-fill style="--fill:0.82"></div>
+                </div>
+                <div class="metric-meta">
+                  <span class="metric-label">Particle detection</span>
+                  <span class="metric-value">0.1 µm</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="story-step" data-story-step="1">
+              <p class="step-kicker">
+                <span class="step-num">02 / 03</span>
+                <span class="step-rule" aria-hidden="true"></span>
+                <span class="step-tag">Capture</span>
+              </p>
+              <h2 class="step-title">Three layers.<br><em>Nothing left behind.</em></h2>
+              <p class="step-body">
+                Air moves through a quiet vortex: a pre-filter for dust and hair, 
+                a medical-grade HEPA core for the invisible, and activated carbon for odors and gases.
+              </p>
+              <ul class="step-list">
+                <li class="step-list-item">
+                  <span class="list-marker" aria-hidden="true"></span>
+                  <span class="list-name">Pre-filter</span>
+                  <span class="list-desc">Dust, hair, fabric fibers</span>
+                </li>
+                <li class="step-list-item">
+                  <span class="list-marker" aria-hidden="true"></span>
+                  <span class="list-name">HEPA H13 core</span>
+                  <span class="list-desc">99.95% of fine particles</span>
+                </li>
+                <li class="step-list-item">
+                  <span class="list-marker" aria-hidden="true"></span>
+                  <span class="list-name">Carbon layer</span>
+                  <span class="list-desc">Odors, smoke, VOCs</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="story-step" data-story-step="2">
+              <p class="step-kicker">
+                <span class="step-num">03 / 03</span>
+                <span class="step-rule" aria-hidden="true"></span>
+                <span class="step-tag">Restore</span>
+              </p>
+              <h2 class="step-title">Clean air,<br><em>felt not heard.</em></h2>
+              <p class="step-body">
+                A gentle airflow fills the room without the roar. At night, Aeris dims its light 
+                and drops to a whisper&mdash;so the only thing you notice is how well you slept.
+              </p>
+              <div class="step-metric">
+                <div class="metric-bar">
+                  <div class="metric-bar-fill metric-bar-fill--calm" data-metric-fill style="--fill:0.18"></div>
+                </div>
+                <div class="metric-meta">
+                  <span class="metric-label">Night mode sound</span>
+                  <span class="metric-value">18 dB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll progress rail -->
+        <div class="story-progress" aria-hidden="true">
+          <div class="story-progress-track">
+            <div class="story-progress-fill" data-story-progress></div>
+          </div>
+          <div class="story-progress-labels">
+            <span class="progress-label is-active" data-progress-label="0">Sense</span>
+            <span class="progress-label" data-progress-label="1">Capture</span>
+            <span class="progress-label" data-progress-label="2">Restore</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE OBJECT (design/material) -->
+    <section class="object-section" id="details" aria-label="Design details">
+      <div class="section-inner">
+        <div class="section-header section-header--split">
+          <div>
+            <p class="section-index" data-reveal>
+              <span class="index-num">02</span>
+              <span class="index-label">The object</span>
+            </p>
+            <h2 class="section-title" data-reveal>Made to belong<br>in the room.</h2>
+          </div>
+          <p class="section-lead" data-reveal>
+            Most purifiers demand to be hidden. Aeris is shaped like an object you'd keep in sight&mdash;
+            soft in form, honest in material, calm in presence.
+          </p>
+        </div>
+
+        <div class="object-grid">
+          <figure class="object-media object-media--large" data-reveal>
+            <div class="media-frame">
+              <img 
+                src="assets/photos/living-room.jpg"
+                alt="Illustration of a calm, sunlit room with natural textures and soft neutral tones" 
+                loading="lazy"
+                width="1200"
+                height="1500"
+              >
+              <div class="media-overlay" aria-hidden="true"></div>
+              <figcaption class="media-caption">
+                <span class="media-caption-tag">Designed for living spaces</span>
+              </figcaption>
+            </div>
+          </figure>
+
+          <div class="object-features">
+            <div class="feature-card" data-reveal>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3V21M12 3L8 7M12 3L16 7M5 12H19M5 12L9 8M5 12L9 16M19 12L15 8M19 12L15 16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <h3 class="feature-title">360° intake</h3>
+              <p class="feature-text">Pulls air from every direction, so placement never limits performance.</p>
+            </div>
+
+            <div class="feature-card" data-reveal>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.2"/><path d="M12 9V12L14 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+              </div>
+              <h3 class="feature-title">Adaptive by nature</h3>
+              <p class="feature-text">Senses air quality and adjusts its pace automatically. You never have to think about it.</p>
+            </div>
+
+            <div class="feature-card" data-reveal>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 4C8 8 6 10.5 6 14C6 17.3137 8.68629 20 12 20C15.3137 20 18 17.3137 18 14C18 10.5 16 8 12 4Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 class="feature-title">A single soft light</h3>
+              <p class="feature-text">One ambient indicator shows air quality at a glance. It dims when you do.</p>
+            </div>
+
+            <div class="feature-card feature-card--accent" data-reveal>
+              <p class="feature-quote">“The best technology is the kind you forget is there.”</p>
+              <p class="feature-quote-by">The Aeris principle</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 5. PERFORMANCE / PROOF (sticky visual) -->
+    <section class="performance" id="performance" aria-label="Performance">
+      <div class="section-inner">
+        <div class="section-header">
+          <p class="section-index" data-reveal>
+            <span class="index-num">03</span>
+            <span class="index-label">Performance</span>
+          </p>
+          <h2 class="section-title" data-reveal>Quiet power,<br>measured honestly.</h2>
+        </div>
+
+        <div class="performance-layout">
+          <div class="performance-sticky">
+            <div class="performance-visual" data-reveal>
+              <img 
+                src="assets/photos/interior-warm.jpg"
+                alt="Illustration of a warm minimalist interior with soft daylight" 
+                loading="lazy"
+                width="1200"
+                height="1500"
+              >
+              <div class="performance-visual-overlay" aria-hidden="true"></div>
+              <div class="performance-badge">
+                <p class="badge-top">Whole-room clean</p>
+                <p class="badge-main">Every <span class="badge-serif">12</span> minutes</p>
+                <p class="badge-sub">in a 60 m² space</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="performance-stats">
+            <div class="stat-block" data-reveal>
+              <p class="stat-number"><span class="stat-value" data-count="99.95">0</span><span class="stat-suffix">%</span></p>
+              <p class="stat-label">Particle capture</p>
+              <p class="stat-desc">Medical-grade HEPA H13 filtration traps fine dust, allergens, and airborne particles you can't see.</p>
+            </div>
+            <div class="stat-block" data-reveal>
+              <p class="stat-number"><span class="stat-value" data-count="18">0</span><span class="stat-suffix"> dB</span></p>
+              <p class="stat-label">At its quietest</p>
+              <p class="stat-desc">Softer than a whisper. Night mode keeps the air clean without disturbing your sleep.</p>
+            </div>
+            <div class="stat-block" data-reveal>
+              <p class="stat-number"><span class="stat-value" data-count="60">0</span><span class="stat-suffix"> m²</span></p>
+              <p class="stat-label">Room coverage</p>
+              <p class="stat-desc">Enough power for open living rooms, bedrooms, and the spaces where life actually happens.</p>
+            </div>
+            <div class="stat-block" data-reveal>
+              <p class="stat-number"><span class="stat-value" data-count="4">0</span><span class="stat-suffix"> W</span></p>
+              <p class="stat-label">Sleep mode energy</p>
+              <p class="stat-desc">Efficient enough to run all day and night. Clean air shouldn't come with a heavy footprint.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ATMOSPHERE / LIFESTYLE BREAK -->
+    <section class="atmosphere" aria-label="Atmosphere">
+      <div class="atmosphere-media">
+        <img 
+          src="assets/photos/bedroom.jpg"
+          alt="Illustration of a serene bedroom with linen bedding and morning light" 
+          loading="lazy"
+          width="1800"
+          height="1100"
+          class="atmosphere-img"
+          data-parallax
+        >
+        <div class="atmosphere-scrim" aria-hidden="true"></div>
+      </div>
+      <div class="atmosphere-content">
+        <p class="atmosphere-eyebrow" data-reveal>For the places you breathe the most</p>
+        <h2 class="atmosphere-title" data-reveal>
+          <span class="atmosphere-line">Built for bedrooms.</span>
+          <span class="atmosphere-line">Beautiful in living rooms.</span>
+        </h2>
+        <p class="atmosphere-body" data-reveal>
+          Aeris works in the background so your space can stay in the foreground.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. THE RITUAL / APP CONTROL (interactive) -->
+    <section class="ritual" aria-label="Living with Aeris">
+      <div class="section-inner">
+        <div class="ritual-layout">
+          <div class="ritual-copy">
+            <p class="section-index" data-reveal>
+              <span class="index-num">04</span>
+              <span class="index-label">Living with Aeris</span>
+            </p>
+            <h2 class="section-title" data-reveal>Control it.<br>Or forget it.</h2>
+            <p class="section-lead ritual-lead" data-reveal>
+              Aeris runs beautifully on its own. When you want to check in, a quiet app gives you clarity&mdash;not clutter.
+            </p>
+
+            <div class="ritual-modes" data-reveal>
+              <p class="modes-label">Choose a moment</p>
+              <div class="mode-buttons" role="radiogroup" aria-label="Purifier mode">
+                <button class="mode-btn is-active" type="button" role="radio" aria-checked="true" data-mode="auto">
+                  <span class="mode-btn-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3V5M12 19V21M5 12H3M21 12H19M7.05 7.05L5.64 5.64M18.36 18.36L16.95 16.95M7.05 16.95L5.64 18.36M18.36 5.64L16.95 7.05" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.3"/></svg>
+                  </span>
+                  <span class="mode-btn-name">Auto</span>
+                </button>
+                <button class="mode-btn" type="button" role="radio" aria-checked="false" data-mode="sleep">
+                  <span class="mode-btn-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 3C13.2 2.8 12.4 2.7 11.5 2.7C6.8 2.7 3 6.5 3 11.2C3 15.9 6.8 19.7 11.5 19.7C14.8 19.7 17.7 17.8 19.1 15C17.9 15.6 16.5 16 15 16C10.6 16 7 12.4 7 8C7 6 7.7 4.2 9 2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="mode-btn-name">Sleep</span>
+                </button>
+                <button class="mode-btn" type="button" role="radio" aria-checked="false" data-mode="boost">
+                  <span class="mode-btn-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3C12 3 7 9.5 7 13.5C7 16.5376 9.46243 19 12.5 19C15.5376 19 18 16.5376 18 13.5C18 11 16 8 14.5 6.5C14.5 8.5 13.5 10 12.5 10C11 10 10 8.5 10.5 6.5C9.5 7.8 12 3 12 3Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span class="mode-btn-name">Boost</span>
+                </button>
+              </div>
+              <div class="mode-readout" aria-live="polite">
+                <p class="mode-readout-title" data-mode-title>Auto mode</p>
+                <p class="mode-readout-text" data-mode-text>Senses your air and adjusts in real time. The set-and-forget setting for everyday life.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ritual-visual" data-reveal>
+            <div class="app-mockup">
+              <div class="app-frame">
+                <div class="app-statusbar">
+                  <span>9:41</span>
+                  <span class="statusbar-icons" aria-hidden="true">
+                    <svg width="52" height="12" viewBox="0 0 52 12" fill="none"><rect x="0" y="4" width="3" height="8" rx="0.8" fill="currentColor" opacity="0.4"/><rect x="4.5" y="2.5" width="3" height="9.5" rx="0.8" fill="currentColor" opacity="0.6"/><rect x="9" y="1" width="3" height="11" rx="0.8" fill="currentColor" opacity="0.8"/><rect x="13.5" y="0" width="3" height="12" rx="0.8" fill="currentColor"/><path d="M24 8.5C25.2 7.3 27.1 6.6 29 6.6C30.9 6.6 32.8 7.3 34 8.5M26.2 10.5C27 9.7 28 9.2 29 9.2C30 9.2 31 9.7 31.8 10.5M29 12.5L29.5 12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><rect x="40" y="1" width="10" height="10" rx="2.5" stroke="currentColor"/><rect x="41.5" y="2.5" width="7" height="7" rx="1.2" fill="currentColor"/></svg>
+                  </span>
+                </div>
+                <div class="app-screen">
+                  <p class="app-greeting">Good evening</p>
+                  <p class="app-room">Living room</p>
+
+                  <div class="app-dial">
+                    <svg class="dial-svg" viewBox="0 0 200 200">
+                      <circle cx="100" cy="100" r="86" fill="none" stroke="#EAE8E3" stroke-width="10"/>
+                      <circle class="dial-progress" data-dial-progress cx="100" cy="100" r="86" fill="none" stroke="#8FAF98" stroke-width="10" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="108" transform="rotate(-90 100 100)"/>
+                    </svg>
+                    <div class="dial-inner">
+                      <p class="dial-label">Air quality</p>
+                      <p class="dial-value" data-dial-value>Excellent</p>
+                      <p class="dial-score"><span data-dial-score>12</span> <span class="dial-unit">µg/m³</span></p>
+                    </div>
+                  </div>
+
+                  <div class="app-pills">
+                    <span class="app-pill is-active" data-app-pill="auto">Auto</span>
+                    <span class="app-pill" data-app-pill="sleep">Sleep</span>
+                    <span class="app-pill" data-app-pill="boost">Boost</span>
+                  </div>
+
+                  <div class="app-stats">
+                    <div class="app-stat">
+                      <p class="app-stat-value" data-app-filter>98%</p>
+                      <p class="app-stat-label">Filter life</p>
+                    </div>
+                    <div class="app-stat">
+                      <p class="app-stat-value" data-app-noise>22 dB</p>
+                      <p class="app-stat-label">Sound</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 8. QUIET PROMISE (sensory) -->
+    <section class="promise" aria-label="The quiet promise">
+      <div class="section-inner">
+        <div class="promise-layout">
+          <div class="promise-visual" data-reveal>
+            <img 
+              src="assets/photos/quiet-living.jpg"
+              alt="Illustration of a minimal living room with soft natural light and calm air currents" 
+              loading="lazy"
+              width="1200"
+              height="1500"
+            >
+          </div>
+          <div class="promise-content">
+            <p class="section-index" data-reveal>
+              <span class="index-num">05</span>
+              <span class="index-label">The feeling</span>
+            </p>
+            <h2 class="promise-title" data-reveal>
+              You'll notice it<br><span class="title-serif">by what you don't.</span>
+            </h2>
+            <p class="promise-body" data-reveal>
+              No harsh hum. No glowing screen. No complicated settings. 
+              Just air that feels lighter, sleep that comes easier, and a home that feels more like yours.
+            </p>
+            <div class="promise-signature" data-reveal>
+              <div class="signature-mark" aria-hidden="true">
+                <svg width="64" height="32" viewBox="0 0 64 32" fill="none"><path d="M2 20C10 20 14 8 22 10C30 12 26 26 34 24C42 22 46 8 54 10C58 11 60 14 62 14" stroke="#7E9A88" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </div>
+              <p class="signature-text">Designed for the quiet moments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ -->
+    <section class="faq" aria-label="Questions">
+      <div class="section-inner">
+        <div class="faq-layout">
+          <div class="faq-header">
+            <p class="section-index" data-reveal>
+              <span class="index-num">06</span>
+              <span class="index-label">Questions</span>
+            </p>
+            <h2 class="section-title" data-reveal>A few good<br>things to know.</h2>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-question-text">How often do I need to replace the filter?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                <p>The HEPA core lasts up to 12 months with typical use. The app tracks filter life in real time and lets you know gently when it's time&mdash;no guessing, no calendar reminders.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-question-text">Is it really quiet enough for a bedroom?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                <p>Yes. In Sleep mode, Aeris runs at 18 dB&mdash;quieter than rustling leaves. The display dims automatically, and the airflow softens so you can rest undisturbed.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-question-text">What size room does it cover?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                <p>Aeris One is designed for spaces up to 60 m². It cycles the air in a room that size roughly every 12 minutes, making it a good fit for bedrooms, living rooms, and open-plan spaces.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span class="faq-question-text">Do I need the app to use it?</span>
+                <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+              </summary>
+              <div class="faq-answer">
+                <p>No. A single touch control on the device lets you switch modes and power. The app is there when you want deeper insight&mdash;air quality history, schedules, and filter status&mdash;but it's never required.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. RESERVE / CTA -->
+    <section class="reserve" id="reserve" aria-label="Reserve">
+      <div class="reserve-inner">
+        <div class="reserve-glow" aria-hidden="true"></div>
+        <p class="section-index section-index--light" data-reveal>
+          <span class="index-num">07</span>
+          <span class="index-label">Reserve</span>
+        </p>
+        <h2 class="reserve-title" data-reveal>
+          Breathe the<br><span class="title-serif title-serif--light">difference.</span>
+        </h2>
+        <p class="reserve-body" data-reveal>
+          Be among the first to bring Aeris home. Reserve your place now&mdash;no payment required.
+        </p>
+
+        <form class="reserve-form" data-reveal data-reserve-form novalidate>
+          <label class="field-label" for="email">Email address</label>
+          <div class="field-row">
+            <input class="field-input" id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="form-note">
+            <button class="btn-primary btn-primary--light" type="submit">
+              <span class="btn-primary-text">Reserve mine</span>
+              <span class="btn-primary-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4L13 8L9 12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </button>
+          </div>
+          <p class="form-note" id="form-note" data-form-note>Free to reserve. We'll email you when early orders open.</p>
+        </form>
+
+        <div class="reserve-perks" data-reveal>
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="perk-text">No payment now</span>
+          </div>
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="perk-text">2-year warranty</span>
+          </div>
+          <div class="perk">
+            <span class="perk-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12L10 17L19 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="perk-text">30-day home trial</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  
+  <!-- Interactive Product Close-Up View Modal -->
+  <div id="closeup-modal" role="dialog" aria-modal="true" aria-labelledby="closeup-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md md:p-gutter-xl bg-light-on-surface/45 backdrop-blur-md">
+    <div class="relative w-full max-w-[1120px] rounded-2xl bg-light-surface border border-light-outline-variant shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Close Button -->
+      <button id="close-closeup-btn" type="button" aria-label="Close product close-up view" class="absolute top-gutter-md right-gutter-md z-20 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+
+      <!-- Left/Center: Interactive 3D Close-Up Stage -->
+      <div class="lg:col-span-7 relative min-h-[440px] lg:min-h-[600px] bg-gradient-to-b from-light-surface-container-lowest/80 via-light-surface-container-low to-light-surface-container flex flex-col justify-between p-gutter-lg">
+        <div class="relative z-10 flex items-center justify-between pr-12">
+          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm uppercase tracking-wider text-light-on-surface">
+            <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+            Interactive 3D Close-Up
+          </span>
+          <span id="closeup-part-label" class="hidden" aria-hidden="true">Full object</span>
+
+          <div class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant p-1 backdrop-blur-md">
+            <button id="closeup-zoom-out" type="button" aria-label="Zoom out" class="w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            </button>
+            <button id="closeup-zoom-reset" type="button" data-design-text-token="label-sm" class="px-2 font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface tabular-nums">1.0×</button>
+            <button id="closeup-zoom-in" type="button" aria-label="Zoom in" class="w-7 h-7 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </div>
+
+        <canvas id="closeup-canvas" class="absolute inset-0 w-full h-full block cursor-grab active:cursor-grabbing" aria-label="Interactive 3D close-up model of the Aeris One purifier. Drag to rotate."></canvas>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md pointer-events-none">
+          <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest/85 border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface-variant backdrop-blur-md">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">360</span>
+            Drag to orbit · Scroll to zoom
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Part Hotspots, Specs & Airflow Mode -->
+      <div class="lg:col-span-5 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">The Aeris One · Anatomy</span>
+            <h2 id="closeup-title" data-design-text-token="headline-lg" class="font-aeris-serif text-headline-lg-mobile md:text-headline-lg text-light-on-surface mt-gutter-xs">Sculpted for silence.</h2>
+          </div>
+
+          <!-- Part Selector Pills -->
+          <div class="grid grid-cols-2 gap-gutter-xs" role="tablist" aria-label="Product components">
+            <button type="button" role="tab" aria-selected="true" data-part="louvers" class="closeup-part-btn text-left rounded-xl border border-light-primary bg-light-primary/10 px-gutter-md py-gutter-sm transition-colors">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase tracking-wider text-light-primary">01 · Intake</span>
+              <span data-design-text-token="body-md" class="block font-aeris-sans text-body-md font-medium text-light-on-surface mt-0.5">20-Slat Louvers</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-part="diffuser" class="closeup-part-btn text-left rounded-xl border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm hover:border-light-outline transition-colors">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">02 · Outlet</span>
+              <span data-design-text-token="body-md" class="block font-aeris-sans text-body-md font-medium text-light-on-surface mt-0.5">Top Diffuser</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-part="sensor" class="closeup-part-btn text-left rounded-xl border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm hover:border-light-outline transition-colors">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">03 · Control</span>
+              <span data-design-text-token="body-md" class="block font-aeris-sans text-body-md font-medium text-light-on-surface mt-0.5">Optical Sensor</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-part="plinth" class="closeup-part-btn text-left rounded-xl border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm hover:border-light-outline transition-colors">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">04 · Base</span>
+              <span data-design-text-token="body-md" class="block font-aeris-sans text-body-md font-medium text-light-on-surface mt-0.5">Stone Plinth</span>
+            </button>
+          </div>
+
+          <!-- Active Part Details -->
+          <div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant/80 p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h3 id="closeup-part-name" data-design-text-token="title-md" class="font-aeris-sans text-title-md font-medium text-light-on-surface">Anodized 20-Slat Intake</h3>
+              <span id="closeup-part-spec" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase">HEPA H13</span>
+            </div>
+            <p id="closeup-part-desc" data-design-text-token="body-md" class="font-aeris-sans text-body-md text-light-on-surface-variant text-pretty">
+              Twenty precision-spaced horizontal louvers draw room air 360° into a medical-grade HEPA H13 &amp; activated carbon core, capturing 99.97% of airborne particles down to 0.3 microns.
+            </p>
+          </div>
+        </div>
+
+        <!-- Airflow Mode Preview -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/70">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant">Live Airflow Mode</span>
+            <span id="closeup-mode-readout" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">1.2 M/S · 18 dB</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" data-mode="auto" class="closeup-mode-btn rounded-full border border-light-primary bg-light-primary text-light-on-primary py-gutter-xs px-gutter-sm text-label-sm font-label uppercase tracking-wider transition-colors">Auto</button>
+            <button type="button" data-mode="whisper" class="closeup-mode-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface py-gutter-xs px-gutter-sm text-label-sm font-label uppercase tracking-wider hover:border-light-outline transition-colors">Whisper</button>
+            <button type="button" data-mode="boost" class="closeup-mode-btn rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface py-gutter-xs px-gutter-sm text-label-sm font-label uppercase tracking-wider hover:border-light-outline transition-colors">Boost</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time 3D Parallax Clouds + 3D Aeris One Purifier + Hyperrealistic WebGL2 Grassland -->
+
+</main>
+
+  <!-- 11. FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="14" cy="14" r="4.5" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M14 3.5V7.5M14 20.5V24.5M3.5 14H7.5M20.5 14H24.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="footer-name">Aeris</p>
+        <p class="footer-tagline">Air, quietly perfected.</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-head">Product</p>
+          <ul class="footer-links">
+            <li><a href="#object">The object</a></li>
+            <li><a href="#metrics">Performance</a></li>
+            <li><a href="#details">Details</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Company</p>
+          <ul class="footer-links">
+            <li><a href="#reserve">Reserve</a></li>
+            <li><span class="footer-muted">hello@aeris.home</span></li>
+            <li><span class="footer-muted">Designed in Copenhagen</span></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-head">Note</p>
+          <p class="footer-note">Aeris is a concept product and this page is a design demonstration. Specifications shown are illustrative.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 Aeris. All rights reserved.</p>
+      <p class="footer-small">Made with care for the air we share.</p>
+    </div>
+  </footer>
+
+  <script src="hero-scene.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
